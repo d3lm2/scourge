@@ -27,29 +27,21 @@ class Scourge;
 
 /**
   *@author Gabor Torok
+
+  This class is both the UI representation (shape) of the rpgItem and it's state (for example, wear).
+  All instances of the RpgItem point to the same RpgItem, but a new Item is created for each.
+
   */
 
 class Item {
 private:
   RpgItem *rpgItem;
-  Sint16 x, y, z;
-  static Item *items[];
   
 public:
   Item(RpgItem *rpgItem);
   ~Item();
   
-  static void initItems();
-  static Item *getRandomItem(int level);
-  static Item *getRandomContainer();
-  static Item *getRandomContainerNS();
-  inline static Item *getItem(int index) { return items[index]; }
   inline GLShape *getShape() { return ShapePalette::getInstance()->getItemShape(this->rpgItem->getShapeIndex()); }
-  inline void moveTo(Sint16 x, Sint16 y, Sint16 z) { this->x = x; this->y = y; this->z = z; }
-  inline Sint16 getX() { return x; }
-  inline Sint16 getY() { return y; }
-  inline Sint16 getZ() { return z; }
-  inline char *getShortDescription() { return rpgItem->getShortDesc(); }
   inline RpgItem *getRpgItem() { return rpgItem; }
 };
 

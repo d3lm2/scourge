@@ -30,11 +30,6 @@ class GLTorch : public GLShape  {
 private:
   GLuint flameTex;
 
-  typedef struct _ParticleStruct {
-    GLfloat x, y, z;
-    GLint height;
-  } ParticleStruct;
-
   static const int PARTICLE_COUNT = 30;
   ParticleStruct *particle[PARTICLE_COUNT];
   

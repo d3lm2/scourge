@@ -24,6 +24,7 @@
 #include "gui/window.h"
 #include "gui/label.h"
 #include "gui/button.h"
+#include "gui/textfield.h"
 
 /**
   *@author Gabor Torok
@@ -37,6 +38,8 @@ private:
   Window *mainWin;
   Button *startServer;
   Button *joinServer;
+  TextField *serverName;
+  TextField *serverPort;
   
 public:
   MultiplayerDialog(Scourge *scourge);

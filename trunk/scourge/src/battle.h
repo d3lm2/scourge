@@ -29,6 +29,7 @@
 #include "rpg/character.h"
 #include "rpg/monster.h"
 #include "effect.h"
+#include "projectile.h"
 
 using namespace std;
 

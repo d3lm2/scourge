@@ -17,31 +17,22 @@
 
 #include "character.h"
 
-  Character* Character::ranger = new Character("Ranger", 10);
-  Character* Character::knight = new Character("Knight", 12);
-
-  // rogues
-  Character* Character::tinkerer = new Character("Tinkerer", 7);
-  Character* Character::assassin = new Character("Assassin", 6);
-
-  // rogue/fighter/healer
-  Character* Character::arcanist = new Character("Arcanist", 6);
-  Character* Character::loremaster = new Character("Loremaster", 6);
-
-  // wizards
-  Character* Character::conjurer = new Character("Conjurer", 4);
-  Character* Character::summoner = new Character("Summoner", 4);
-
-  // healers/religion
-  Character* Character::naturalist = new Character("Naturalist", 5);
-  Character* Character::monk = new Character("Monk", 6);
-
+Character *Character::character_class[] = {
+  new Character( "Ranger", 10 ),
+  new Character( "Knight", 12 ),
+  new Character( "Tinkerer", 7 ),
+  new Character( "Assassin", 6 ),
+  new Character( "Arcanist", 6 ),
+  new Character( "Loremaster", 6 ),
+  new Character( "Conjurer", 4 ),
+  new Character( "Summoner", 4 ),
+  new Character( "Naturalist", 5 ),
+  new Character( "Monk", 6 )
+};
 
 Character::Character(char *name, int startingHp) {  
   this->name = name;
   this->startingHp = startingHp;
 }
-Character::~Character(){
-  
+Character::~Character(){  
 }
-

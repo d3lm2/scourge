@@ -18,8 +18,10 @@
 #ifndef ITEM_H
 #define ITEM_H
 
+#include "constants.h"
 #include "glshape.h"
 #include "shapepalette.h"
+#include "rpg/rpgitem.h"
 
 class Scourge;
 
@@ -29,46 +31,25 @@ class Scourge;
 
 class Item {
 private:
-  char *name, *desc, *shortDesc;
-  int weight, price, quality;
-  int action; // damage, defence, potion str.
-  int shape_index;
+  RpgItem *rpgItem;
   Sint16 x, y, z;
+  static Item *items[];
   
 public:
-  enum itemNames {
-    SHORT_SWORD=0,
-    DAGGER,
-    BASTARD_SWORD,
-	CHEST,
-	BOOKSHELF,
-	CHEST2,
-	BOOKSHELF2,
-
-	// must be the last ones
-	ITEM_COUNT
-  };
-
-  static int random_item[];
-  static const int RANDOM_ITEM_COUNT=3;
-
-  static Item *items[];
-  static int itemCount;
-
-	Item(char *name, int weight, int price, int quality,
-       int action, char *desc, char *shortDesc, int shape_index);
-	~Item();
-
+  Item(RpgItem *rpgItem);
+  ~Item();
+  
+  static void initItems();
   static Item *getRandomItem(int level);
   static Item *getRandomContainer();
   static Item *getRandomContainerNS();
   inline static Item *getItem(int index) { return items[index]; }
-  inline GLShape *getShape() { return ShapePalette::getInstance()->getItemShape(this->shape_index); }
+  inline GLShape *getShape() { return ShapePalette::getInstance()->getItemShape(this->rpgItem->getShapeIndex()); }
   inline void moveTo(Sint16 x, Sint16 y, Sint16 z) { this->x = x; this->y = y; this->z = z; }
   inline Sint16 getX() { return x; }
   inline Sint16 getY() { return y; }
   inline Sint16 getZ() { return z; }
-  inline char *getShortDescription() { return shortDesc; }
+  inline char *getShortDescription() { return rpgItem->getShortDesc(); }
 };
 
 #endif

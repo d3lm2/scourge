@@ -76,8 +76,6 @@ public:
 
 protected:
   void commonInit(char *file_name, char *texture_name, float div);
-  void CreateTexture(GLuint textureArray[],char *strFileName,int textureID);
-  void swap(unsigned char & a, unsigned char & b);
 };
 
 #endif

@@ -30,6 +30,7 @@
 #include "rpg/monster.h"
 #include "effect.h"
 #include "projectile.h"
+#include "spellcaster.h"
 
 using namespace std;
 

@@ -61,6 +61,7 @@ private:
   Window *mainWin;
   Button *newGameButton;
   Button *continueButton;
+  Button *multiplayer;
   Button *optionsButton;
   Button *aboutButton;
   Button *quitButton;
@@ -71,6 +72,7 @@ public:
 #define OPTIONS 3
 #define ABOUT 4
 #define QUIT 5
+#define MULTIPLAYER 6
 
   MainMenu(Scourge *scourge);
   ~MainMenu();

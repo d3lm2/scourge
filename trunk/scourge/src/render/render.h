@@ -23,34 +23,36 @@
 #include "../session.h"
 #include "../shapepalette.h"
 #include "../persist.h"
+#include "../util.h"
+#include "../battle.h"
              
-#include "../rpg/character.h"
-#include "../rpg/monster.h"
-#include "../rpg/spell.h"
-#include "../rpg/rpgitem.h"
+#include "../rpg/rpglib.h"
+
+#include "../events/potionexpirationevent.h"
 
 // could be moved into this dir                            
 #include "../shape.h"
-#include "../creature.h"
 #include "../glshape.h"
+#include "../md2shape.h"
 
 // forward decl.
 class Session;
-class Creature;
-class Item;
 class Spell;
+class MagicSchool;
+class Dice;
 class Monster;
 class Character;
 class Shape;
 
 
-/**
+/** 
  *@author Gabor Torok
  */
  
  
 /**
  * The class thru which this directory talks to the rest of the code.
+ * Never include this file outside this dir. (use renderlib.h instead.)
  */
 class Render {
   public:

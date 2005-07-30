@@ -24,6 +24,7 @@
 
 // How Scourge save/loads data                                         
 #define SCOURGE_BYTE_ORDER SDL_BIG_ENDIAN
+//#define SCOURGE_BYTE_ORDER SDL_LIL_ENDIAN
 
 class File {
 private:
@@ -45,6 +46,11 @@ public:
   virtual int read( Uint8 *n, int count=1 );
 
   virtual void close();
+
+protected:
+  virtual int write( void *buff, size_t size, int count );
+  virtual int read( void *buff, size_t size, int count );
+
 };
 
 #endif

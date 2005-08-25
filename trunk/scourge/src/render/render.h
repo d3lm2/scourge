@@ -20,9 +20,8 @@
 
 // definitely outside of dir                    
 #include "../constants.h"
-#include "../session.h"
-#include "../shapepalette.h"
 #include "../persist.h"
+#include "../preferences.h"
 
 /** 
  *@author Gabor Torok

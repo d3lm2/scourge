@@ -20,6 +20,9 @@
 
 #include "sqbinding.h"
 #include "sqobject.h"
+#include <map>
+
+class Creature;
 
 using namespace std;
 
@@ -32,6 +35,8 @@ private:
   static SquirrelClassDecl classDecl;
   static ScriptClassMemberDecl members[];
 
+  
+
 public:
   SqGame();
   ~SqGame();
@@ -42,10 +47,17 @@ public:
 
   // ===========================================================================
   // Static callback methods to ScourgeGame squirrel object member functions.
-  static int _game_typeof( HSQUIRRELVM vm );
+  static int _squirrel_typeof( HSQUIRRELVM vm );
   static int _constructor( HSQUIRRELVM vm );
+
+  // general
   static int _getVersion( HSQUIRRELVM vm );
   static int _getRootDir( HSQUIRRELVM vm );
+
+  // party-related
+  static int _getPartySize( HSQUIRRELVM vm );
+  static int _getPartyMember( HSQUIRRELVM vm );
+
 };
 
 #endif

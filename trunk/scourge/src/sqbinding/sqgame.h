@@ -56,6 +56,8 @@ public:
   static int _getPartySize( HSQUIRRELVM vm );
   static int _getPartyMember( HSQUIRRELVM vm );
 
+  static int _getMission( HSQUIRRELVM vm );
+
 };
 
 #endif

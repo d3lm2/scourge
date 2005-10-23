@@ -26,5 +26,6 @@
 #include "monster.h"
 #include "rpgitem.h"
 #include "spell.h"
+#include "specialskill.h"
 
 #endif

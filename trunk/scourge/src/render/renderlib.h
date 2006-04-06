@@ -41,5 +41,6 @@
 #include "renderedprojectile.h"
 #include "shapes.h"
 #include "maprenderhelper.h"
+#include "projectilerenderer.h"
 
 #endif

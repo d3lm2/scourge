@@ -37,14 +37,18 @@ class Storable;
 class ConfirmDialog;
 class Item;
 
+#define EQUIP_WIDTH 260
+#define EQUIP_HEIGHT 360
+#define CANVAS_OFFSET_X 4
+#define CANVAS_OFFSET_Y TITLE_HEIGHT
+
 class Equip : public DragAndDropHandler, WidgetView {
 private:
 	Scourge *scourge;
 	Creature *creature;
 	GLuint backgroundTexture;
   int currentHole;
-
-	Window *mainWin;
+	Window *window;
   Canvas *canvas;
 	Label *inventoryWeightLabel, *coinsLabel;
 	char inventoryWeightStr[80], coinsStr[80];
@@ -57,12 +61,12 @@ private:
   Storable *storable;
 
 public:
-	Equip( Scourge *scourge );
+	Equip( Scourge *scourge, Window *window );
 	~Equip();
 
   inline Storable *getStorable() { return storable; }
 
-  inline Window *getWindow() { return mainWin; }
+  inline Widget *getWidget() { return canvas; }
 	bool handleEvent( SDL_Event *event );
 	bool handleEvent( Widget *widget, SDL_Event *event );
 	void setCreature( Creature *creature );

@@ -37,6 +37,7 @@ class Storable;
 class ConfirmDialog;
 class Item;
 class Equip;
+class Inven;
 
 class PcUi {
 private:
@@ -45,6 +46,7 @@ private:
 
 	Window *mainWin;
 	Equip *equip;
+	Inven *inven;
 
 public:
 	PcUi( Scourge *scourge );

@@ -38,6 +38,7 @@ class ConfirmDialog;
 class Item;
 class Equip;
 class Inven;
+class Portrait;
 
 class PcUi {
 private:
@@ -47,6 +48,7 @@ private:
 	Window *mainWin;
 	Equip *equip;
 	Inven *inven;
+	Portrait *portrait;
 
 public:
 	PcUi( Scourge *scourge );

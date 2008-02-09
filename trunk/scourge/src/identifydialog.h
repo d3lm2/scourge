@@ -42,7 +42,7 @@ private:
   Label *labelA;
   Label *totalA;
   ItemList *listA;
-  Button *closeButton, *infoButtonA, *uncurseButton;
+  Button *closeButton, *infoButtonA, *identifyButton;
   Label *coinAvailA;
   
 public:

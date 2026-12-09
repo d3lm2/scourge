@@ -1,4 +1,4 @@
-SUBDIRS = intl po src
+SUBDIRS = src
 
 ACLOCAL_AMFLAGS = -I m4
 

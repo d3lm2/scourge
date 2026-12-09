@@ -506,13 +506,13 @@ esac
 domain="scourge"
 # Symlinks that allow message catalogs to be used from build tree
 if test -w $srcdir; then
-  pushd po
+  pushd src/po
   make update-po
   popd
   for lang in `cat $srcdir/po/LINGUAS`
   do
     mkdir -p $srcdir/data/translations/$lang/LC_MESSAGES
-    cp -f $topdir/po/$lang.gmo $srcdir/data/translations/$lang/LC_MESSAGES/$domain.mo
+    cp -f $topdir/src/po/$lang.gmo $srcdir/data/translations/$lang/LC_MESSAGES/$domain.mo
   done
 fi
 ])
@@ -539,7 +539,7 @@ CFLAGS="$TR_CFLAGS"
 CXXFLAGS="$TR_CXXFLAGS"
 LIBS="$LIBS $TR_LIBS"
 
-AC_OUTPUT(Makefile src/Makefile  intl/Makefile po/Makefile.in \
+AC_OUTPUT(Makefile src/Makefile src/po/Makefile.in \
 src/common/Makefile \
 src/gui/Makefile \
 src/test/Makefile \

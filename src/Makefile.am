@@ -1,5 +1,5 @@
 localedir = $(datadir)/locale
-INCLUDES = -I$(srcdir) -I$(srcdir)/gui -I$(srcdir)/events -I$(srcdir)/rpg -I../intl -I$(top_srcdir)/intl
+INCLUDES = -I$(srcdir) -I$(srcdir)/gui -I$(srcdir)/events -I$(srcdir)/rpg
 DEFS = -DLOCALEDIR=\"$(localedir)\" @DEFS@
 LDADD = $(top_builddir)/src/common/libScourgeCommon.a \
 	$(top_builddir)/src/freetype/libScourgeFreeType.a \

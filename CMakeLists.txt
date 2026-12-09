@@ -44,6 +44,7 @@ if( CMAKE_CXX_COMPILER_FRONTEND_VARIANT MATCHES "GNU|AppleClang" )
 		add_compile_options(-g)
 	endif()
 
+	add_compile_options(-fpermissive)
 	add_compile_options(-ftree-vectorize)
         #add_compile_options(-fno-rtti)
 	#add_compile_options(-fno-exceptions)

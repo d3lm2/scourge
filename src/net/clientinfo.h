@@ -1,5 +1,4 @@
 #pragma once
-#ifdef HAVE_SDL_NET
 
 #ifndef CLIENT_INFO_H
 #define CLIENT_INFO_H
@@ -98,5 +97,4 @@ public:
 	}
 };
 
-#endif
 #endif

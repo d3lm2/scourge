@@ -69,10 +69,8 @@ class Party;
 class Projectile;
 class Mission;
 class MultiplayerDialog;
-#ifdef HAVE_SDL_NET
 class Server;
 class Client;
-#endif
 class GameStateHandler;
 class NetPlay;
 class Progress;

@@ -348,14 +348,10 @@ void MainMenu::drawView() {
 			int y = 14;
 			scourge->getSDLHandler()->texPrint( 0, y, _( "Optionally compiled modules:" ) );
 			y += 14;
-#ifdef HAVE_SDL_NET
 			scourge->getSDLHandler()->texPrint( 0, y, _( "[Network]" ) );
 			y += 14;
-#endif
-#ifdef HAVE_SDL_MIXER
 			scourge->getSDLHandler()->texPrint( 0, y, _( "[Sound]" ) );
 			y += 14;
-#endif
 
 			glPopMatrix();
 

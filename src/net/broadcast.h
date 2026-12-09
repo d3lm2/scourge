@@ -1,5 +1,4 @@
 #pragma once
-#ifdef HAVE_SDL_NET
 
 #ifndef BROADCAST_H
 #define BROADCAST_H
@@ -32,5 +31,4 @@ protected:
 	void initBroadcastSocket();
 };
 
-#endif
 #endif

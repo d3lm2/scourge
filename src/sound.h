@@ -29,10 +29,8 @@
 /// This object manages random ambient sounds, and footstep sounds.
 class AmbientSound {
 	std::string name;
-#ifdef HAVE_SDL_MIXER
 	Mix_Chunk *footsteps;
 	std::vector<Mix_Chunk*> ambients;
-#endif
 	std::string afterFirstLevel;
 public:
 	AmbientSound( std::string& name, std::string& ambient, std::string& footsteps, std::string& afterFirstLevel );
@@ -55,7 +53,6 @@ private:
 	bool haveSound;
 	bool ambientPause;
 	std::map<std::string, AmbientSound*> ambients;
-#ifdef HAVE_SDL_MIXER
 	Mix_Music *menuMusic;
 	Mix_Music *landMusic;
 	Mix_Music *missionMusic;
@@ -72,7 +69,6 @@ private:
 	std::map<std::string, std::string> soundNameMap;
 	std::map<std::string, Mix_Chunk*> ambient_objects;
 	std::map<std::string, std::map<int, std::vector<Mix_Chunk*>* >* > characterSounds;
-#endif
 
 public:
 
@@ -86,27 +82,21 @@ public:
 	virtual ~Sound();
 
 	inline void playMusicMenu() {
-#ifdef HAVE_SDL_MIXER
 		playMusic( menuMusic );
-#endif
 	}
 
 	void playLandMusic();
 
 	inline void playMusicMission() {
-#ifdef HAVE_SDL_MIXER
 		playMusic( missionMusic );
-#endif
 	}
 
 	inline void playMusicChapter( bool gameCompleted ) {
-#ifdef HAVE_SDL_MIXER
 		if( gameCompleted ) {
 			playMusic( outroMusic, 2000 );
 		} else {
 			playMusic( chapterMusic, 2000, 1 );
 		}
-#endif
 	}
 
 	void stopMusic( int ms = 3000 );
@@ -156,11 +146,9 @@ protected:
 	void switchLandAmbients( char *music_key );
 	void switchLandMusic( char *music_key );
 	AmbientSound *getAmbientSound( std::string& name, int depth );
-#ifdef HAVE_SDL_MIXER
 	void playMusic( Mix_Music *music, int ms = 2000, int loopCount = -1 );
 	void storeCharacterSounds( std::map<int, std::vector<Mix_Chunk*>*> *charSoundMap,
 	                           char const* type, int soundType, char const* filePrefix );
-#endif
 };
 
 #endif

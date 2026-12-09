@@ -1,5 +1,4 @@
 #include "../common/constants.h"
-#ifdef HAVE_SDL_NET
 #include "broadcast.h"
 
 using namespace std;
@@ -117,4 +116,3 @@ bool Broadcast::listen( IPaddress *ip, Uint32 timeout ) {
 #endif
 	return ret;
 }
-#endif

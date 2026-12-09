@@ -98,14 +98,9 @@ T rint( T v ) {
 // include some gl noise
 #include "glnoise.h"
 
-#ifdef HAVE_SDL_NET
 #include <SDL_net.h>
 #include <SDL_thread.h>
-#endif
-
-#ifdef HAVE_SDL_MIXER
-#include <SDL_mixer.h>
-#endif
+#include <SDL/SDL_mixer.h>
 
 #if defined(__APPLE__) || defined(__MACH_O__)
 // *** #include <GLUT/glut.h>

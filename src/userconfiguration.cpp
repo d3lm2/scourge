@@ -864,7 +864,6 @@ void UserConfiguration::parseCommandLine( int argc, char *argv[] ) {
 		} else if ( !strcmp( argv[i], "--version" ) ) {
 			printf( "Scourge, version %s\n", SCOURGE_VERSION );
 			exit( 0 );
-#ifdef HAVE_SDL_NET
 		} else if ( !strncmp( argv[i], "--server", 8 ) ) {
 			standAloneMode = SERVER;
 			port = atoi( argv[i] + 8 );
@@ -876,7 +875,6 @@ void UserConfiguration::parseCommandLine( int argc, char *argv[] ) {
 			port = atoi( s.substr(colonPos+1, commaPos ).c_str() );
 			userName = s.substr( commaPos+1 );
 			standAloneMode = CLIENT;
-#endif
 		} else if ( !strcmp( argv[i], "--test" ) ) {
 			test = true;
 		} else if ( !strcmp( argv[i], "--nosound" ) ) {
@@ -916,12 +914,8 @@ void UserConfiguration::parseCommandLine( int argc, char *argv[] ) {
 		printf( _( "Usage:\n" ) );
 		printf( _( "scourge [-fdprHSa?hsm] [--test] [--bppXX] [--help] [--version] [--shadowX]\n" ) );
 		printf( _( "version: %s\n" ), SCOURGE_VERSION );
-#ifdef HAVE_SDL_NET
 		printf( _( "[Multiplayer support]\n" ) );
-#endif
-#ifdef HAVE_SDL_MIXER
 		printf( _( "[Sound support]\n" ) );
-#endif
 		printf( _( "\nOptions:\n" ) );
 		printf( _( "\tf - disable fullscreen mode\n" ) );
 		printf( _( "\td - disable double buffering\n" ) );
@@ -952,17 +946,13 @@ void UserConfiguration::parseCommandLine( int argc, char *argv[] ) {
 		           "hardware acceleration is used if available\n\tstencil buffer is used if available\n\t"
 		           "multitexturing is used if available\n\tshadows are cast by everything.\n\n" ) 
 		      );
-#ifdef HAVE_SDL_NET
 		printf( _( "Multiplayer options:\n" ) );
 		printf( _( "\t--serverPORT - run a standalone server w/o a ui on PORT\n" ) );
 		printf( _( "\t--clientHOST:PORT,USERNAME - run a standalone admin client w/o a ui."
 		           " Connect to server HOST:PORT as USERNAME.\n" ) 
 		      );
-#endif
-#ifdef HAVE_SDL_MIXER
 		printf( _( "Sound options:\n" ) );
 		printf( _( "\t--nosound - run without sound\n" ) );
-#endif
 		exit( 0 );
 	}
 }

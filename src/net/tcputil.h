@@ -1,5 +1,4 @@
 #pragma once
-#ifdef HAVE_SDL_NET
 
 #ifndef TCP_UTIL_H
 #define TCP_UTIL_H
@@ -24,4 +23,3 @@ public:
 
 #endif
 
-#endif

@@ -1,5 +1,4 @@
 #include "../common/constants.h"
-#ifdef HAVE_SDL_NET
 #include "clientinfo.h"
 
 // ###### MS Visual C++ specific ###### 
@@ -321,4 +320,3 @@ Message::Message(char *message, int length) {
 Message::~Message() {
   free(message);
 }*/
-#endif

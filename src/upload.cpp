@@ -14,9 +14,7 @@
 #include "common/constants.h"
 #include "upload.h"
 
-#ifdef HAVE_SDL_NET
 #include "SDL_net.h"
-#endif
 
 #include <iostream>
 #include <vector>
@@ -50,20 +48,17 @@ To lexical_cast( From a ) {
 	}
 }
 
-#ifdef HAVE_SDL_NET
 static void send_string( TCPsocket sock, const std::string &str ) {
 	cerr << "SENDING: " << str << endl;
 	if ( SDLNet_TCP_Send( sock, ( void * )str.c_str(), str.length() ) != static_cast<int>( str.length() ) ) {
 		throw error( "Bad write." );
 	}
 }
-#endif
 
 int Upload::uploadScoreToWeb( char *score, RESULT& result ) {
 	int errNum = 0;
 	strcpy( result, "" );
 
-#ifdef HAVE_SDL_NET
 	TCPsocket sock = NULL;
 
 	const char *header =

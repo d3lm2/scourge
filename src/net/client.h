@@ -1,5 +1,4 @@
 #pragma once
-#ifdef HAVE_SDL_NET
 
 #ifndef CLIENT_H
 #define CLIENT_H
@@ -84,7 +83,5 @@ protected:
 	void closeConnection();
 	int initTCPSocket();
 };
-
-#endif
 
 #endif

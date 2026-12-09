@@ -218,9 +218,7 @@ ServerAdapter::~ServerAdapter() {
 }
 
 void ServerAdapter::start() {
-#ifdef HAVE_SDL_NET
 	session->runServer( preferences->getPort() );
-#endif
 }
 
 
@@ -232,11 +230,9 @@ ClientAdapter::~ClientAdapter() {
 }
 
 void ClientAdapter::start() {
-#ifdef HAVE_SDL_NET
 	session->runClient( preferences->getHost(),
 	                    preferences->getPort(),
 	                    preferences->getUserName() );
-#endif
 }
 
 

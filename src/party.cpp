@@ -111,10 +111,8 @@ void Party::resetMultiplayer( Creature *c ) {
 	party[1] = party[2] = party[3] = NULL;
 	partySize = 1;
 	partySet.insert( c );
-#ifdef HAVE_SDL_NET
 	// upload your character to the server
 	session->getClient()->sendCharacter( player->save() );
-#endif
 	session->getParty()->recomputeMaxSkills();
 	if ( !session->getGameAdapter()->isHeadless() )
 		session->getGameAdapter()->resetPartyUI();

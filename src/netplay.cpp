@@ -63,9 +63,7 @@ NetPlay::~NetPlay() {
 bool NetPlay::handleEvent( Widget *widget, SDL_Event *event ) {
 	if ( widget == chatText &&
 	        chatText->getEventType() == TextField::EVENT_ACTION ) {
-#ifdef HAVE_SDL_NET
 		scourge->getSession()->getClient()->sendChatTCP( chatText->getText() );
-#endif
 		chatText->clearText();
 	}
 	return false;

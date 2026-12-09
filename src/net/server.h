@@ -1,5 +1,4 @@
 #pragma once
-#ifdef HAVE_SDL_NET
 
 #ifndef SERVER_H
 #define SERVER_H
@@ -76,7 +75,5 @@ public:
 protected:
 	void initTCPSocket();
 };
-
-#endif
 
 #endif

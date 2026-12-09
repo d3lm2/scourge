@@ -323,11 +323,9 @@ void Scourge::start() {
 
 			} else {
 
-#ifdef HAVE_SDL_NET
 				if ( value == MULTIPLAYER_START ) {
 					if ( !initMultiplayer() ) continue;
 				}
-#endif
 
 				bool loaded = false;
 				if ( session->willLoadGame() ) {
@@ -1156,9 +1154,7 @@ void Scourge::endGame() {
 	}
 	*/
 
-#ifdef HAVE_SDL_NET
 	session->stopClientServer();
-#endif
 	session->deleteCreaturesAndItems( false );
 
 	// delete the party (w/o deleting the party ui)
@@ -2355,7 +2351,6 @@ void Scourge::missionCompleted() {
 	}
 }
 
-#ifdef HAVE_SDL_NET
 int Scourge::initMultiplayer() {
 	int serverPort = 6666; // FIXME: make this more dynamic
 	if ( multiplayer->getValue() == MultiplayerDialog::START_SERVER ) {
@@ -2385,8 +2380,6 @@ int Scourge::initMultiplayer() {
 	return 1;
 }
 
-
-#endif
 
 void Scourge::fightProjectileHitTurn( Projectile *proj, RenderedCreature *creature ) {
 	Battle::projectileHitTurn( getSession(), proj, ( Creature* )creature );

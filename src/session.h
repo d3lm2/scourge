@@ -32,10 +32,8 @@
 #include "render/texture.h"
 #include "render/weather.h"
 
-#ifdef HAVE_SDL_NET
 class Server;
 class Client;
-#endif
 class Mission;
 class Board;
 class Party;
@@ -73,10 +71,8 @@ private:
 	Board *board;
 	Cutscene *cutscene;
 	Weather *weather;
-#ifdef HAVE_SDL_NET
 	Server *server;
 	Client *client;
-#endif
 	bool multiplayerGame;
 	std::vector<Mission*> missions;
 	int currentMission;
@@ -146,7 +142,6 @@ public:
 
 	virtual void start();
 	virtual void quit( int value );
-#ifdef HAVE_SDL_NET
 	virtual void runClient( char const* host, int port, char const* userName );
 	virtual void runServer( int port );
 	virtual inline Server *getServer() {
@@ -158,7 +153,6 @@ public:
 	virtual void startServer( GameStateHandler *gsh, int port );
 	virtual void startClient( GameStateHandler *gsh, CommandInterpreter *ci, char const* host, int port, char const* username );
 	virtual void stopClientServer();
-#endif
 
 	inline bool isMultiPlayerGame() {
 		return multiplayerGame;

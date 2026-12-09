@@ -1,5 +1,4 @@
 #include "../common/constants.h"
-#ifdef HAVE_SDL_NET
 #include "tcputil.h"
 
 using namespace std;
@@ -88,4 +87,3 @@ int TCPUtil::send( TCPsocket sock, char *buf, int length ) {
 	return( result );
 }
 
-#endif

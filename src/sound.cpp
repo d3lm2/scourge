@@ -48,7 +48,6 @@ Sound::Sound( Preferences *preferences, Session *session ) {
 	ambientPause = false;
 
 	if ( preferences->isSoundEnabled() ) {
-#ifdef HAVE_SDL_MIXER
 		if ( Mix_OpenAudio( 44100, MIX_DEFAULT_FORMAT, 2, 4096 ) ) {
 			cerr << "*** Error opening audio: " << Mix_GetError() << endl;
 			cerr << "\tDisabling sound." << endl;
@@ -82,12 +81,10 @@ Sound::Sound( Preferences *preferences, Session *session ) {
 		if ( haveSound ) {
 			selectMusic( preferences );
 		}
-#endif
 	}
 }
 
 Sound::~Sound() {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		// delete music
 		if ( menuMusic ) {
@@ -137,12 +134,10 @@ Sound::~Sound() {
 		// stop audio system
 		Mix_CloseAudio();
 	}
-#endif
 }
 
 // randomly select mission music, load others if needed
 void Sound::selectMusic( Preferences *preferences, Mission * mission ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		// load fixed musics if needed
 		if ( !menuMusic ) {
@@ -258,12 +253,10 @@ void Sound::selectMusic( Preferences *preferences, Mission * mission ) {
 
 		setMusicVolume( preferences->getMusicVolume() );
 	}
-#endif
 }
 
 
 void Sound::playMusic( Mix_Music *music, int ms, int loopCount ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound && music ) {
 		currentMusic = music;
 		if ( currentMusic != currentFightMusic ) {
@@ -281,11 +274,9 @@ void Sound::playMusic( Mix_Music *music, int ms, int loopCount ) {
 			}
 		}
 	}
-#endif
 }
 
 void Sound::stopMusic( int ms ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 
 		// remember where the level music is stopped
@@ -299,12 +290,10 @@ void Sound::stopMusic( int ms ) {
 			Mix_HaltMusic();
 		}
 	}
-#endif
 }
 
 
 void Sound::checkMusic( bool inCombat, const char *currentCombatMusic ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		currentFightMusic = fightMusic;
 		if( currentCombatMusic && strlen( currentCombatMusic ) ) {
@@ -321,7 +310,6 @@ void Sound::checkMusic( bool inCombat, const char *currentCombatMusic ) {
 			playMusic( should, 500 );
 		}
 	}
-#endif
 }
 
 void Sound::loadUISounds( Preferences *preferences ) {
@@ -378,7 +366,6 @@ void Sound::loadSounds( Preferences *preferences ) {
 }
 
 void Sound::storeAmbientObjectSound( std::string const& sound ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		stringstream filename;
 		filename << rootDir << "/sound/objects/" << sound;
@@ -392,11 +379,9 @@ void Sound::storeAmbientObjectSound( std::string const& sound ) {
 			cerr << "*** Error: unable to load ambient object sound: " << sound << endl;
 		}
 	}
-#endif
 }
 
 void Sound::playObjectSound( std::string& name, int percent, int panning ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		int volume = static_cast<int>( ( MIX_MAX_VOLUME / 100.0f ) * static_cast<float>( percent ) );
 
@@ -409,7 +394,6 @@ void Sound::playObjectSound( std::string& name, int percent, int panning ) {
 			}
 		}
 	}
-#endif
 }
 
 void Sound::loadMonsterSounds( char const* monsterType, map<int, vector<string>*> *m, Preferences *preferences ) {
@@ -438,7 +422,6 @@ void Sound::unloadMonsterSounds( char const* monsterType, map<int, vector<string
 }
 
 void Sound::loadCharacterSounds( char const* type ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		//std::map<std::string, std::map<int, std::vector<Mix_Chunk*>* >* > characterSounds;
 		string typeStr = type;
@@ -455,10 +438,8 @@ void Sound::loadCharacterSounds( char const* type ) {
 		storeCharacterSounds( charSoundMap, type, GameAdapter::HIT_SOUND, "hit" );
 		storeCharacterSounds( charSoundMap, type, GameAdapter::SELECT_SOUND, "select" );
 	}
-#endif
 }
 
-#ifdef HAVE_SDL_MIXER
 void Sound::storeCharacterSounds( map<int, vector<Mix_Chunk*>*> *charSoundMap,
     char const* type, int soundType, char const* filePrefix ) {
 	stringstream filename;
@@ -478,10 +459,8 @@ void Sound::storeCharacterSounds( map<int, vector<Mix_Chunk*>*> *charSoundMap,
 		v->push_back( sample );
 	}
 }
-#endif
 
 void Sound::playCharacterSound( char const* type, int soundType, int panning ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		string typeStr = type;
 		if ( characterSounds.find( typeStr ) != characterSounds.end() ) {
@@ -501,11 +480,9 @@ void Sound::playCharacterSound( char const* type, int soundType, int panning ) {
 			}
 		}
 	}
-#endif
 }
 
 void Sound::unloadCharacterSounds( char const* type ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		string typeStr = type;
 		if ( characterSounds.find( typeStr ) != characterSounds.end() ) {
@@ -523,22 +500,18 @@ void Sound::unloadCharacterSounds( char const* type ) {
 			characterSounds.erase( typeStr );
 		}
 	}
-#endif
 }
 
 void Sound::storeSound( const string& name, const string& file ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		if ( soundNameMap.find( name ) == soundNameMap.end() ) {
 			soundNameMap[name] = file;
 			storeSound( 0, file );
 		}
 	}
-#endif
 }
 
 void Sound::storeSound( int type, const string& file ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		string fileStr = file;
 		if ( soundMap.find( fileStr ) == soundMap.end() ) {
@@ -558,11 +531,9 @@ void Sound::storeSound( int type, const string& file ) {
 			}
 		}
 	}
-#endif
 }
 
 void Sound::unloadSound( int type, const string& file ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		if ( soundMap.find( file ) != soundMap.end() ) {
 //   cerr << "*** Freeing sound: " << fileStr << endl;
@@ -571,27 +542,21 @@ void Sound::unloadSound( int type, const string& file ) {
 			soundMap.erase( file );
 		}
 	}
-#endif
 }
 
 // ######################################
 void Sound::pauseAmbientSounds() {
-#ifdef HAVE_SDL_MIXER
 	ambientPause = true;
 	Mix_HaltChannel( Constants::RAIN_CHANNEL );
 	Mix_HaltChannel( Constants::FOOTSTEP_CHANNEL );
 	Mix_HaltChannel( Constants::AMBIENT_CHANNEL );
-#endif
 }
 
 void Sound::unpauseAmbientSounds() {
-#ifdef HAVE_SDL_MIXER
 	ambientPause = false;
-#endif
 }
 
 int Sound::playSound( const string& file, int panning ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		//cerr << "*** Playing WAV: " << file << endl;
 		string s = ( soundNameMap.find( file ) != soundNameMap.end() ? soundNameMap[file] : file );
@@ -605,12 +570,10 @@ int Sound::playSound( const string& file, int panning ) {
 			}
 		}
 	}
-#endif
 	return -1;
 }
 
 void Sound::startRain() {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound && !ambientPause ) {
 		int panning = 127;
 		//cerr << "*** Playing WAV: " << file << endl;
@@ -624,57 +587,44 @@ void Sound::startRain() {
 			}
 		}
 	}
-#endif
 }
 
 void Sound::stopRain() {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		Mix_FadeOutChannel( Constants::RAIN_CHANNEL, WEATHER_CHANGE_DURATION );
 	}
-#endif
 }
 
 void Sound::startFootsteps( std::string& name, int depth, int panning ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound && !ambientPause ) {
 		AmbientSound *as = getAmbientSound( name, depth );
 		if ( as ) as->playFootsteps( panning );
 	}
-#endif
 }
 
 void Sound::stopFootsteps() {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		Mix_HaltChannel( Constants::FOOTSTEP_CHANNEL );
 	}
-#endif
 }
 
 void Sound::addAmbientSound( std::string& name, std::string& ambient, std::string& footsteps, std::string& afterFirstLevel ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		ambients[name] = new AmbientSound( name, ambient, footsteps, afterFirstLevel );
 	}
-#endif
 }
 void Sound::startAmbientSound( std::string& name, int depth ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound && !ambientPause ) {
 		//cerr << "Playing " << name << " depth=" << depth << endl;
 		AmbientSound *as = getAmbientSound( name, depth );
 		if ( as ) as->playRandomAmbientSample();
 	}
-#endif
 }
 
 void Sound::stopAmbientSound() {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		Mix_HaltChannel( Constants::AMBIENT_CHANNEL );
 	}
-#endif
 }
 
 AmbientSound *Sound::getAmbientSound( std::string& name, int depth ) {
@@ -700,7 +650,6 @@ AmbientSound *Sound::getAmbientSound( std::string& name, int depth ) {
 AmbientSound::AmbientSound( std::string& name, std::string& ambient, std::string& footsteps, std::string& afterFirstLevel ) {
 	this->name = name;
 	this->afterFirstLevel = afterFirstLevel;
-#ifdef HAVE_SDL_MIXER
 	updateAmbients( ambient );
 	stringstream filename;
 	filename << rootDir << "/sound/footsteps/" << footsteps;
@@ -709,7 +658,6 @@ AmbientSound::AmbientSound( std::string& name, std::string& ambient, std::string
 	if ( !this->footsteps ) {
 		cerr << "*** Error cannot load sound sample: " << filename.str() << " reason=" << Mix_GetError() << endl;
 	}
-#endif
 }
 
 void AmbientSound::updateAmbients( std::string& ambient ) {
@@ -754,20 +702,17 @@ void AmbientSound::updateAmbients( std::string& ambient ) {
 }
 
 AmbientSound::~AmbientSound() {
-#ifdef HAVE_SDL_MIXER
 	// halt playback on all channels
 	Mix_HaltChannel( -1 );
 	Mix_FreeChunk( this->footsteps );
 	for ( unsigned n = 0; n < ambients.size(); n++ ) {
 		Mix_FreeChunk( this->ambients[ n ] );
 	}
-#endif
 }
 
 /// Plays a random sample from the map's ambient sound set.
 
 int AmbientSound::playRandomAmbientSample() {
-#ifdef HAVE_SDL_MIXER
 	// Abort if already playing an ambient
 	if ( Mix_Playing( Constants::AMBIENT_CHANNEL ) ) return -1;
 	int panning = Util::pickOne( 41, 213 );
@@ -777,44 +722,36 @@ int AmbientSound::playRandomAmbientSample() {
 	for ( int t = 0; t < 5; t++ ) {
 		if ( Mix_PlayChannel( Constants::AMBIENT_CHANNEL, ambients[ n ], 0 ) ) return 1;
 	}
-#endif
 	return -1;
 }
 
 /// Plays the footstep sound.
 
 int AmbientSound::playFootsteps( int panning ) {
-#ifdef HAVE_SDL_MIXER
 	Mix_SetPanning( Constants::FOOTSTEP_CHANNEL, 255 - panning, panning );
 	for ( int i = 0; i < 5; i++ ) {
 		if ( Mix_PlayChannel( Constants::FOOTSTEP_CHANNEL, footsteps, 0 ) != -1 ) return 1;
 	}
-#endif
 	return -1;
 }
 
 // ######################################
 
 void Sound::setMusicVolume( int volume ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound )
 		Mix_VolumeMusic( volume );
-#endif
 }
 
 void Sound::setEffectsVolume( int volume ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		for ( map<string, Mix_Chunk*>::iterator i = soundMap.begin(); i != soundMap.end(); ++i ) {
 			Mix_Chunk *sample = i->second;
 			Mix_VolumeChunk( sample, volume );
 		}
 	}
-#endif
 }
 
 void Sound::setWeatherVolume( bool underRoof ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		// Dim the weather sounds when inside a house.
 		if ( underRoof ) {
@@ -825,11 +762,9 @@ void Sound::setWeatherVolume( bool underRoof ) {
 			Mix_Volume( Constants::AMBIENT_CHANNEL, 128 );
 		}
 	}
-#endif	
 }
 
 void Sound::playThunderSound( bool underRoof ) {
-#ifdef HAVE_SDL_MIXER
 	if ( haveSound ) {
 		int channel;
 		int volume = ( underRoof ? 40 : 128 );
@@ -848,11 +783,9 @@ void Sound::playThunderSound( bool underRoof ) {
 			if ( channel > -1 ) Mix_Volume( channel, volume );
 		}
 	}
-#endif					
 }
 
 void Sound::playLandMusic() {
-#ifdef HAVE_SDL_MIXER	
 	if ( haveSound ) {
 		char music_key[255];
 		int params[6];
@@ -865,7 +798,6 @@ void Sound::playLandMusic() {
 	
 		strcpy( landMusicKey, music_key );
 	}
-#endif	
 }
 
 void Sound::switchLandAmbients( char *music_key ) {

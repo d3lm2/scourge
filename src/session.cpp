@@ -61,10 +61,8 @@ Session::Session( GameAdapter *adapter )
 	board = NULL;
 	cutscene = NULL;
 	weather = NULL;
-#ifdef HAVE_SDL_NET
 	server = NULL;
 	client = NULL;
-#endif
 	multiplayerGame = false;
 	currentMission = -1;
 	chapterImageWidth = chapterImageHeight = 0;
@@ -96,10 +94,8 @@ Session::~Session() {
 		if ( board ) delete board;
 		if ( cutscene ) delete cutscene;
 		if ( weather ) delete weather;
-	#ifdef HAVE_SDL_NET
 		delete server;
 		delete client;
-	#endif
 		if ( map ) delete map;
 		delete shapePal;
 		shapePal = NULL; // adapter destruction may need it
@@ -189,7 +185,6 @@ void Session::quit( int value ) {
 	exit( value );
 }
 
-#ifdef HAVE_SDL_NET
 void Session::runServer( int port ) {
 	GameStateHandler *gsh = new TestGameStateHandler();
 	server = new Server( port ? port : DEFAULT_SERVER_PORT );
@@ -258,8 +253,6 @@ void Session::stopClientServer() {
 	}
 	multiplayerGame = false;
 }
-
-#endif
 
 Item *Session::newItem( RpgItem *rpgItem, int level, Spell *spell, bool loading ) {
 	// don't randomize special items
@@ -511,7 +504,6 @@ void Session::creatureDeath( Creature *creature ) {
 		getGameAdapter()->startTextEffect( message );
 	}
 
-#ifdef HAVE_SDL_NET
 	bool foundLivePlayer = false;
 	for ( int i = 0; i < getParty()->getPartySize(); i++ ) {
 		if ( !getParty()->getParty( i )->getStateMod( StateMod::dead ) ) {
@@ -527,7 +519,6 @@ void Session::creatureDeath( Creature *creature ) {
 		getParty()->getParty( 0 )->setCauseOfDeath( creature->getCauseOfDeath() );
 		getGameAdapter()->askToUploadScore();
 	}
-#endif
 }
 
 // define below to enable savegame testing

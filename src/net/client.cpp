@@ -1,5 +1,4 @@
 #include "../common/constants.h"
-#ifdef HAVE_SDL_NET
 
 #include "client.h"
 
@@ -331,5 +330,4 @@ int main( int argc, char **argv ) {
 
 	return( 0 );
 }
-#endif
 #endif

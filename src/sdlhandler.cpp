@@ -139,10 +139,8 @@ void SDLHandler::setHandlers( SDLEventHandler *eventHandler,
 void SDLHandler::quit( int returnCode ) {
 	gameAdapter->getSession()->setExiting( true );
 	
-#ifdef HAVE_SDL_NET
 	// shutdown SDL_net
 	SDLNet_Quit();
-#endif
 
 	/* clean up the window */
 	SDL_Quit( );
@@ -388,13 +386,11 @@ void SDLHandler::setVideoMode( Preferences * uc ) {
 		quit( 1 );
 	}
 
-#ifdef HAVE_SDL_NET
 	// initialize SDL_net
 	if ( SDLNet_Init() == -1 ) {
 		cerr << "*** error: SDLNet_Init: " << SDL_GetError() << endl;
 		exit( 2 );
 	}
-#endif
 
 	/* Fetch the video info */
 	videoInfo = SDL_GetVideoInfo( );

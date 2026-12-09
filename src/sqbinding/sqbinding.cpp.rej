@@ -1,0 +1,11 @@
+--- src/sqbinding/sqbinding.cpp	2008-12-23 00:38:10.000000000 +0100
++++ src/sqbinding/sqbinding.cpp	2026-12-08 22:06:44.891152626 +0100
+@@ -603,7 +603,7 @@
+ 		for ( int i = 0; i < argc; i++ ) {
+ 			sq_pushinteger( vm, args[ i ] );
+ 		}
+-		sq_call( vm, 1 + argc, 0 ); //calls the function
++		sq_call( vm, 1 + argc, 0, 0 ); //calls the function
+ 		ret = true;
+ 	} else {
+ 		cerr << "Can't find function " << name << endl;

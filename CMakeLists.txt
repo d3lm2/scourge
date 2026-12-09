@@ -108,6 +108,7 @@ find_package(Freetype REQUIRED)
 find_package(Threads REQUIRED)
 find_package(SDL REQUIRED)
 find_package(SDL_ttf REQUIRED)
+find_package(SDL_net REQUIRED)
 find_package(SDL_image REQUIRED)
 find_package(SDL_mixer REQUIRED)
 #find_package(wxWidgets REQUIRED COMPONENTS core base)
@@ -124,6 +125,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 	OpenGL::GLU
 	SDL::SDL
 	SDL_ttf
+	SDL_net
 	SDL_image
 	SDL_mixer
 	ZLIB::ZLIB
@@ -134,7 +136,9 @@ TARGET_LINK_LIBRARIES(${PROJECT_NAME} OpenGL::OpenGL OpenGL::GLU)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} Freetype::Freetype)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL::SDL)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_ttf)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_net)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_image)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_mixer)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} squirrel3 sqstdlib3)
 
 #file(COPY ${CMAKE_SOURCE_DIR}/shaders/ DESTINATION ${CMAKE_BINARY_DIR}/build/shaders/)

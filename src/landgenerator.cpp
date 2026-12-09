@@ -238,7 +238,7 @@ MapRenderHelper* LandGenerator::getMapRenderHelper() {
 //
 
 // a 16x16 block of data (in four 8x8 sections, one per cellular section)
-int data[ REGION_SIZE * REGION_SIZE ];
+int map_data[ REGION_SIZE * REGION_SIZE ];
 int climate[ REGION_SIZE * REGION_SIZE ];
 int vegetation[ REGION_SIZE * REGION_SIZE ];
 
@@ -246,7 +246,7 @@ void printData() {
 	cerr << "-----------------------------------" << endl;
 	for( int y = 0; y < REGION_SIZE; y++ ) {
 		for( int x = 0; x < REGION_SIZE; x++ ) {
-			fprintf( stderr, " %2d", data[ y * REGION_SIZE + x ] );
+			fprintf( stderr, " %2d", map_data[ y * REGION_SIZE + x ] );
 		}
 		fprintf( stderr, "\n" );
 	}
@@ -293,7 +293,7 @@ void LandGenerator::loadMapGridBitmap() {
 void LandGenerator::loadMapGridBitmapRegion() {
 	// select the correct section of the image
 	// The raw data of the source image.
-	unsigned char * data = ( unsigned char * ) ( bitmapSurface->pixels );
+	unsigned char * raw_data = ( unsigned char * ) ( bitmapSurface->pixels );
 //		for( int i = 0; i < 128 * 128 * BYTES_PER_PIXEL; i+=BYTES_PER_PIXEL ) {
 //			fprintf( stderr, "%02x%02x%02x%02x,", data[i], data[i+1], data[i+2], data[i+3]);
 //			if( i > 0 && i % ( 128 * BYTES_PER_PIXEL ) == 0 ) cerr << endl;
@@ -330,7 +330,7 @@ void LandGenerator::loadMapGridBitmapRegion() {
 
 		for ( int p = 0; p < BYTES_PER_PIXEL; p++ ) {
 //			fprintf( stderr, "%02x", data[c] );
-			image[count++] = data[c++];
+			image[count++] = raw_data[c++];
 		}
 //		cerr << ",";
 	}
@@ -371,13 +371,13 @@ void LandGenerator::packMapData( std::vector<GLubyte> &image ) {
 		// Black samples are always water.
 		if( !color ) d = TERRAIN_WATER;
 	
-		data[ i / BYTES_PER_PIXEL ] = d;
+		map_data[ i / BYTES_PER_PIXEL ] = d;
 
 		vegetation[ i / BYTES_PER_PIXEL ] = g;
 		climate[ i / BYTES_PER_PIXEL ] = b;
 	}
 
-	cellular->initialize( REGION_SIZE, REGION_SIZE, data, vegetation, climate );
+	cellular->initialize( REGION_SIZE, REGION_SIZE, map_data, vegetation, climate );
 }
 
 void LandGenerator::generate( Map *map, ShapePalette *shapePal ) {

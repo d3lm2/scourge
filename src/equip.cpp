@@ -628,7 +628,7 @@ void Equip::drawCapabilities() {
 	}
 
 	if ( !found ) {
-		specialSkill = false;
+		specialSkill = NULL;
 		canvas->setTooltip( "" );
 	}
 

@@ -145,7 +145,6 @@ int Upload::uploadScoreToWeb( char *score, RESULT& result ) {
 		SDLNet_TCP_Close( sock );
 
 	cerr << "Done." << endl;
-#endif
 	return errNum;
 }
 

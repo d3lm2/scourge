@@ -101,6 +101,7 @@ add_compile_definitions(_CRT_NONSTDC_NO_DEPRECATE)
 
 FILE(GLOB_RECURSE SCOURGE_SOURCES src/*.cpp src/*.h)
 
+find_package(ZLIB REQUIRED)
 find_package(OpenGL REQUIRED)
 find_package(Squirrel REQUIRED)
 find_package(Freetype REQUIRED)
@@ -109,12 +110,15 @@ find_package(SDL REQUIRED)
 find_package(SDL_ttf REQUIRED)
 find_package(SDL_image REQUIRED)
 find_package(SDL_mixer REQUIRED)
+#find_package(wxWidgets REQUIRED COMPONENTS core base)
+
 set(EXECUTABLE_OUTPUT_PATH "build")
 
 add_executable(${PROJECT_NAME} ${SCOURGE_SOURCES})
 target_include_directories(${PROJECT_NAME} PUBLIC
 	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
 	"${PROJECT_BINARY_DIR}"
+
 	Freetype::Freetype
 	OpenGL::OpenGL
 	OpenGL::GLU
@@ -122,6 +126,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 	SDL_ttf
 	SDL_image
 	SDL_mixer
+	ZLIB::ZLIB
 )
 
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} OpenGL::OpenGL OpenGL::GLU)
@@ -130,5 +135,6 @@ TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL::SDL)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_ttf)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_image)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_mixer)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ZLIB)
 
 #file(COPY ${CMAKE_SOURCE_DIR}/shaders/ DESTINATION ${CMAKE_BINARY_DIR}/build/shaders/)

@@ -99,6 +99,7 @@ endif()
 add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
 add_compile_definitions(_CRT_NONSTDC_NO_DEPRECATE)
 
+FILE(GLOB_RECURSE SCOURGE_COMMON_SOURCES lib/common/*.cpp lib/common/*.h)
 FILE(GLOB_RECURSE SCOURGE_SOURCES src/*.cpp src/*.h)
 
 find_package(ZLIB REQUIRED)
@@ -115,11 +116,18 @@ find_package(SDL_mixer REQUIRED)
 
 set(EXECUTABLE_OUTPUT_PATH "build")
 
+add_library(scourgeCommon STATIC ${SCOURGE_COMMON_SOURCES})
+target_include_directories(scourgeCommon PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+)
+TARGET_LINK_LIBRARIES(scourgeCommon SDL::SDL)
+
 add_executable(${PROJECT_NAME} ${SCOURGE_SOURCES})
 target_include_directories(${PROJECT_NAME} PUBLIC
 	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
 	"${PROJECT_BINARY_DIR}"
-
 	Freetype::Freetype
 	OpenGL::OpenGL
 	OpenGL::GLU
@@ -140,5 +148,6 @@ TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_net)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_image)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_mixer)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} squirrel3 sqstdlib3)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} scourgeCommon)
 
 #file(COPY ${CMAKE_SOURCE_DIR}/shaders/ DESTINATION ${CMAKE_BINARY_DIR}/build/shaders/)

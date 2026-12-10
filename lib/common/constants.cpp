@@ -16,7 +16,7 @@
  ***************************************************************************/
 
 #include "constants.h"
-#include "../util.h"
+#include "util.h"
 
 // ###### MS Visual C++ specific ###### 
 #if defined(_MSC_VER) && defined(_DEBUG)

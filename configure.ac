@@ -4,7 +4,7 @@ dnl http://www.tuxracer.com/
 dnl Process this file with autoconf to produce a configure script.
 AC_INIT(src/scourge.h)
 AM_INIT_AUTOMAKE(scourge, "0.21")
-AM_CONFIG_HEADER(config.h)
+AC_CONFIG_HEADERS(config.h)
 
 dnl internationalization macros
 AC_GNU_SOURCE
@@ -28,6 +28,7 @@ if test "x${CXXFLAGS-notset}" = "xnotset" ; then
 fi
 AC_PROG_CXX
 
+AM_PROG_AR
 dnl Check for ranlib
 AC_PROG_RANLIB
 
@@ -56,6 +57,7 @@ AC_CHECK_HEADERS(ieeefp.h)
 # Set up binreloc (for a relocatable autopackage file)
 AM_BINRELOC
 
+PKG_PROG_PKG_CONFIG
 dnl --------------------------------------------------------------------------
 dnl General options
 dnl --------------------------------------------------------------------------
@@ -413,18 +415,8 @@ if test "x$is_macosx" = "xyes" ; then
   FREETYPE_LIBS=`/sw/lib/freetype2/bin/freetype-config --libs`
   have_FREETYPE=yes
 else
-AC_MSG_CHECKING([for freetype-config library])
-
-AC_PATH_PROG(FREETYPE, freetype-config, no)
-
-if test "$FREETYPE" = "no"; then
-  AC_MSG_ERROR(Cannot find freetype2: Is freetype-config in path?)
-  have_FREETYPE=no
-else
-  FREETYPE_CFLAGS=`freetype-config --cflags`
-  FREETYPE_LIBS=`freetype-config --libs`
-  have_FREETYPE=yes
-fi
+  PKG_CHECK_MODULES(FREETYPE, freetype2, have_FREETYPE=yes, 
+    AC_MSG_ERROR(Cannot find freetype2))
 fi
 
 LIBS="$saved_LIBS"
@@ -491,7 +483,7 @@ if test "x$has_glx_get_proc" = "xyes" ; then
 fi
 
 dnl Check for glext.h 
-AC_CHECK_HEADERS( "GL/glext.h", have_glext_h=yes, have_glext_h=no )
+AC_CHECK_HEADERS( "GL/glext.h", have_glext_h=yes, have_glext_h=no , [#include <GL/gl.h>] )
 
 if test "x$have_glext_h" = "xno" ; then
     AC_MSG_ERROR([
@@ -583,8 +575,6 @@ src/freetype/Makefile \
 src/net/Makefile \
 src/render/Makefile \
 src/io/Makefile \
-src/squirrel/Makefile \
-src/sqstdlib/Makefile \
 src/sqbinding/Makefile \
 autopackage/default.apspec )
 

@@ -114,7 +114,7 @@ int SqGame::_getPartySize( HSQUIRRELVM vm ) {
 }
 
 int SqGame::_getPartyMember( HSQUIRRELVM vm ) {
-	int partyIndex;
+	SQInteger partyIndex;
 	if ( SQ_FAILED( sq_getinteger( vm, 2, &partyIndex ) ) ) {
 		return sq_throwerror( vm, _SC( "Can't get party index in _getPartyMember." ) );
 	}
@@ -148,7 +148,7 @@ int SqGame::_getSkillCount( HSQUIRRELVM vm ) {
 }
 
 int SqGame::_getSkillName( HSQUIRRELVM vm ) {
-	int index;
+	SQInteger index;
 	if ( SQ_FAILED( sq_getinteger( vm, 2, &index ) ) ) {
 		return sq_throwerror( vm, _SC( "Can't get index in getSkillName." ) );
 	}
@@ -161,7 +161,7 @@ int SqGame::_getSkillName( HSQUIRRELVM vm ) {
 }
 
 int SqGame::_getSkillDisplayName( HSQUIRRELVM vm ) {
-	int index;
+	SQInteger index;
 	if ( SQ_FAILED( sq_getinteger( vm, 2, &index ) ) ) {
 		return sq_throwerror( vm, _SC( "Can't get index in getSkillName." ) );
 	}
@@ -179,7 +179,7 @@ int SqGame::_getStateModCount( HSQUIRRELVM vm ) {
 }
 
 int SqGame::_getStateModName( HSQUIRRELVM vm ) {
-	int index;
+	SQInteger index;
 	if ( SQ_FAILED( sq_getinteger( vm, 2, &index ) ) ) {
 		return sq_throwerror( vm, _SC( "Can't get index in getSkillName." ) );
 	}
@@ -192,7 +192,7 @@ int SqGame::_getStateModName( HSQUIRRELVM vm ) {
 }
 
 int SqGame::_getStateModDisplayName( HSQUIRRELVM vm ) {
-	int index;
+	SQInteger index;
 	if ( SQ_FAILED( sq_getinteger( vm, 2, &index ) ) ) {
 		return sq_throwerror( vm, _SC( "Can't get index in getSkillName." ) );
 	}
@@ -206,7 +206,7 @@ int SqGame::_getStateModDisplayName( HSQUIRRELVM vm ) {
 
 int SqGame::_getStateModByName( HSQUIRRELVM vm ) {
 	GET_STRING( stateModName, 40 );
-	int n = StateMod::getStateModByName( stateModName )->getIndex();
+	SQInteger n = StateMod::getStateModByName( stateModName )->getIndex();
 	if ( n < 0 ) return sq_throwerror( vm, _SC( "No state mod by that name." ) );
 	sq_pushinteger( vm, n );
 	return 1;

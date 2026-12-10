@@ -52,8 +52,8 @@ struct tMd2Header {
 
 /// This is used to store the vertices that are read in for the current frame.
 struct tMd2AliasTriangle {
-	byte vertex[3];
-	byte lightNormalIndex;
+	scourge_byte vertex[3];
+	scourge_byte lightNormalIndex;
 };
 
 /// This stores the animation scale, translation and name information for a frame, plus verts.

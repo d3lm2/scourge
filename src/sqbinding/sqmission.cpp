@@ -96,7 +96,7 @@ int SqMission::_getCreatureCount( HSQUIRRELVM vm ) {
 }
 
 int SqMission::_getCreature( HSQUIRRELVM vm ) {
-	int index;
+	SQInteger index;
 	if ( SQ_FAILED( sq_getinteger( vm, 2, &index ) ) ) {
 		return sq_throwerror( vm, _SC( "Can't get creature index in _getCreature." ) );
 	}
@@ -144,7 +144,7 @@ int SqMission::_getItemCount( HSQUIRRELVM vm ) {
 }
 
 int SqMission::_getItem( HSQUIRRELVM vm ) {
-	int index;
+	SQInteger index;
 	if ( SQ_FAILED( sq_getinteger( vm, 2, &index ) ) ) {
 		return sq_throwerror( vm, _SC( "Can't get item index in _getItem." ) );
 	}

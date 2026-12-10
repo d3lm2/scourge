@@ -970,7 +970,7 @@ struct t3DModel {
 
 char *getAn( const char *name );
 
-typedef unsigned char byte;
+typedef unsigned char scourge_byte;
 
 extern void ComputeNormals( t3DModel *pModel );
 extern void CreateTexture( GLuint textureArray[], char *strFileName, int textureID );

@@ -9,15 +9,14 @@ LDADD = $(top_builddir)/src/common/libScourgeCommon.a \
 	$(top_builddir)/src/render/libScourgeRender.a \
 	$(top_builddir)/src/io/libScourgeIo.a \
 	$(top_builddir)/src/sqbinding/libSqbinding.a \
-	$(top_builddir)/src/sqstdlib/libSqstdlib.a \
-	$(top_builddir)/src/squirrel/libSquirrel.a \
+	-lsquirrel3 -lsqstdlib3 \
 	$(top_builddir)/src/events/libScourgeEvents.a \
 	$(top_builddir)/src/test/libScourgeTest.a \
 	@LIBINTL@
 
 AM_CPPFLAGS = $(BINRELOC_CFLAGS) -DBR_PTHREAD=0
 
-SUBDIRS = common freetype gui test rpg events net render io squirrel sqstdlib sqbinding
+SUBDIRS = common freetype gui test rpg events net render io sqbinding
 
 if HAVE_WXWIDGET_LIB
   SUBDIRS += tools	

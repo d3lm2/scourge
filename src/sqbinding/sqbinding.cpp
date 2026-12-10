@@ -25,11 +25,11 @@
 #include "sqmission.h"
 #include "sqitem.h"
 #include "sqspell.h"
-#include "../squirrel/squirrel.h"
-#include "../squirrel/sqstdio.h"
-#include "../squirrel/sqstdaux.h"
-#include "../squirrel/sqstdmath.h"
-#include "../squirrel/sqstdstring.h"
+#include "squirrel.h"
+#include "sqstdio.h"
+#include "sqstdaux.h"
+#include "sqstdmath.h"
+#include "sqstdstring.h"
 #include "../io/file.h"
 #include "../render/renderlib.h"
 #include "../debug.h"
@@ -81,7 +81,7 @@ SqBinding::SqBinding( Session *session ) {
 	sqstd_seterrorhandlers( vm );
 
 	//sets the print function
-	sq_setprintfunc( vm, printfunc );
+	sq_setprintfunc( vm, printfunc, NULL );
 
 	// push the root table(were the globals of the script will be stored)
 	sq_pushroottable( vm );
@@ -407,7 +407,7 @@ bool SqBinding::callBoolMethod( const char *name,
 	if ( SQ_SUCCEEDED( sq_get( vm, -2 ) ) ) { //gets the field 'foo' from the global table
 		sq_pushroottable( vm ); //push the 'this' (in this case is the global table)
 		sq_pushobject( vm, *param );
-		sq_call( vm, 2, 1 ); //calls the function
+		sq_call( vm, 2, 1, 0 ); //calls the function
 		SQBool sqres;
 		sq_getbool( vm, -1, &sqres );
 		*result = sqres != SQFalse;
@@ -441,7 +441,7 @@ bool SqBinding::callConversationMethod( const char *name,
 		sq_pushroottable( vm ); //push the 'this' (in this case is the global table)
 		sq_pushobject( vm, *creatureParam );
 		sq_pushstring( vm, _SC( word ), -1 );
-		sq_call( vm, 3, 1 ); //calls the function
+		sq_call( vm, 3, 1, 0 ); //calls the function
 		const SQChar *sqres = NULL;
 		sq_getstring( vm, -1, &sqres );
 		if ( sqres ) {
@@ -520,7 +520,7 @@ bool SqBinding::callTwoArgMethod( const char *name,
 		} else {
 			sq_pushobject( vm, *param2 );
 		}
-		sq_call( vm, 3, 0 ); //calls the function
+		sq_call( vm, 3, 0, 0 ); //calls the function
 		ret = true;
 	} else {
 		cerr << "Can't find function " << name << endl;
@@ -538,7 +538,7 @@ bool SqBinding::callOneArgMethod( const char *name, HSQOBJECT *param1 ) {
 	if ( SQ_SUCCEEDED( sq_get( vm, -2 ) ) ) { //gets the field 'foo' from the global table
 		sq_pushroottable( vm ); //push the 'this' (in this case is the global table)
 		sq_pushobject( vm, *param1 );
-		sq_call( vm, 2, 0 ); //calls the function
+		sq_call( vm, 2, 0, 0 ); //calls the function
 		ret = true;
 	} else {
 		cerr << "Can't find function " << name << endl;
@@ -558,7 +558,7 @@ bool SqBinding::callMapPosMethod( const char *name, int x, int y, int z ) {
 		sq_pushinteger( vm, x );
 		sq_pushinteger( vm, y );
 		sq_pushinteger( vm, z );
-		sq_call( vm, 4, 1 ); //calls the function
+		sq_call( vm, 4, 1, 0 ); //calls the function
 		SQBool sqres;
 		sq_getbool( vm, -1, &sqres );
 		ret = sqres != SQFalse;
@@ -581,7 +581,7 @@ bool SqBinding::callMapPosShapeMethod( const char *name, const char *shapeName, 
 		sq_pushinteger( vm, x );
 		sq_pushinteger( vm, y );
 		sq_pushinteger( vm, z );
-		sq_call( vm, 5, 1 ); //calls the function
+		sq_call( vm, 5, 1, 0 ); //calls the function
 		SQBool sqres;
 		sq_getbool( vm, -1, &sqres );
 		ret = sqres != SQFalse;
@@ -603,7 +603,7 @@ bool SqBinding::callIntArgMethod( const char *name, int argc, int *args ) {
 		for ( int i = 0; i < argc; i++ ) {
 			sq_pushinteger( vm, args[ i ] );
 		}
-		sq_call( vm, 1 + argc, 0 ); //calls the function
+		sq_call( vm, 1 + argc, 0, 0 ); //calls the function
 		ret = true;
 	} else {
 		cerr << "Can't find function " << name << endl;
@@ -623,9 +623,9 @@ bool SqBinding::callNoArgMethod( const char *name, HSQOBJECT *param ) {
 		sq_pushroottable( vm ); //push the 'this' (in this case is the global table)
 		if ( param ) {
 			sq_pushobject( vm, *param );
-			sq_call( vm, 2, 0 ); //calls the function
+			sq_call( vm, 2, 0, 0 ); //calls the function
 		} else {
-			sq_call( vm, 1, 0 ); //calls the function
+			sq_call( vm, 1, 0, 0 ); //calls the function
 		}
 		ret = true;
 	} else {
@@ -644,7 +644,7 @@ bool SqBinding::callNoArgStringReturnMethod( const char *name, char *answer ) {
 	sq_pushstring( vm, _SC( name ), -1 );
 	if ( SQ_SUCCEEDED( sq_get( vm, -2 ) ) ) { //gets the field 'foo' from the global table
 		sq_pushroottable( vm ); //push the 'this' (in this case is the global table)
-		sq_call( vm, 1, 1 ); //calls the function
+		sq_call( vm, 1, 1, 0 ); //calls the function
 		const SQChar *sqres = NULL;
 		sq_getstring( vm, -1, &sqres );
 		if ( sqres ) {
@@ -668,7 +668,7 @@ bool SqBinding::callMapMethod( const char *name, const char *mapName ) {
 	if ( SQ_SUCCEEDED( sq_get( vm, -2 ) ) ) { //gets the field 'foo' from the global table
 		sq_pushroottable( vm ); //push the 'this' (in this case is the global table)
 		sq_pushstring( vm, mapName, -1 );
-		sq_call( vm, 2, 0 ); //calls the function
+		sq_call( vm, 2, 0, 0 ); //calls the function
 		ret = true;
 	} else {
 		cerr << "Can't find function " << name << endl;
@@ -687,7 +687,7 @@ void SqBinding::compileBuffer( const char *s ) {
 	                   ( SQBool )true ) ) ) {
 		// execute it
 		sq_pushroottable( vm ); //push the 'this' (in this case is the global table)
-		sq_call( vm, 1, 0 ); //calls the function
+		sq_call( vm, 1, 0, 0 ); //calls the function
 		// ignore the return value
 	}
 	sq_settop( vm, top ); //restores the original stack size

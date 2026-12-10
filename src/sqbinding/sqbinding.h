@@ -22,9 +22,9 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "../squirrel/squirrel.h"
-#include "../squirrel/sqstdio.h"
-#include "../squirrel/sqstdaux.h"
+#include "squirrel.h"
+#include "sqstdio.h"
+#include "sqstdaux.h"
 #include "consoleprinter.h"
 
 /**
@@ -118,7 +118,7 @@ struct ScriptNamespaceDecl  {
 	}\
 	sq_poptop( vm );
 
-#define GET_INT(__n_) int __n_;\
+#define GET_INT(__n_) SQInteger __n_;\
 	if( SQ_FAILED( sq_getinteger( vm, -1, &__n_ ) ) ) {\
 		return sq_throwerror( vm, _SC( "Can't get int from stack." ) );\
 	}\

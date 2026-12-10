@@ -878,20 +878,13 @@ void SDLHandler::drawDebugInfo() {
 	glPushMatrix();
 	glLoadIdentity();
 
-	glColor3f( 0.0f, 0.0f, 0.0f );
-
-	glBegin( GL_TRIANGLE_STRIP );
-	glVertex2i( 400, 0 );
-	glVertex2i( screen->w, 0 );
-	glVertex2i( 400, 12 );
-	glVertex2i( screen->w, 12 );
-	glEnd();
-
 	glsEnable( GLS_TEXTURE_2D );
 
-	glColor4f( 0.8f, 0.7f, 0.2f, 1.0f );
+	glColor4f( 0.0f, 1.0f, 0.0f, 1.0f );
 
-	texPrint( 400, 10, "FPS: %g %s", getFPS(), ( debugStr ? debugStr : "" ) );
+	if(debugStr)
+		texPrint( 0, 10, "%s", debugStr );
+	texPrint( 0, screen->h - 5, "FPS: %zu", (size_t)getFPS());
 
 	glPopMatrix();
 

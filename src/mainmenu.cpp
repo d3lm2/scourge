@@ -345,6 +345,7 @@ void MainMenu::drawView() {
 
 			glColor3f( 0.8f, 0.75f, 0.65f );
 
+/*
 			int y = 14;
 			scourge->getSDLHandler()->texPrint( 0, y, _( "Optionally compiled modules:" ) );
 			y += 14;
@@ -352,7 +353,7 @@ void MainMenu::drawView() {
 			y += 14;
 			scourge->getSDLHandler()->texPrint( 0, y, _( "[Sound]" ) );
 			y += 14;
-
+*/
 			glPopMatrix();
 
 			if ( openingTop > top && scourge->getSession()->isDataInitialized() ) {

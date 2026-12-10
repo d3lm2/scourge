@@ -14,7 +14,7 @@
  *   (at your option) any later version.                                   *
  *                                                                         *
  ***************************************************************************/
-#include "../common/constants.h"
+#include "common/constants.h"
 #include "zipfile.h"
 
 using namespace std;

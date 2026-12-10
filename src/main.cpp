@@ -126,12 +126,13 @@ void RedirectIOToConsole( void ) {
 
 /// Everything begins here.
 int main( int argc, char *argv[] ) {
+#ifdef BINRELOC_ENABLED
 	BrInitError error;
 	if ( br_init( &error ) == 0 && error != BR_INIT_ERROR_DISABLED ) {
 		printf( "Warning: BinReloc failed to initialize (error code %d)\n", error );
 		printf( "Will fallback to hardcoded default path.\n" );
 	}
-
+#endif
 	// Session::runGame() seemingly never returns (so local UserConfiguration leaks). 
 	// static is possibly most safe (no destruction order dependencies).  
 	static UserConfiguration userConfiguration;

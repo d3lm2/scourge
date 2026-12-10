@@ -29,6 +29,8 @@ if( NOT CMAKE_OPTIMIZATION_LEVEL )
 	set( CMAKE_OPTIMIZATION_LEVEL 3 CACHE STRING "Choose the optimization level of build." FORCE )
 endif()
 
+#add_compile_definitions(ENABLE_BINRELOC=1)
+
 if( CMAKE_CXX_COMPILER_FRONTEND_VARIANT MATCHES "GNU|AppleClang" )
 	if( NOT CMAKE_CROSSCOMPILING )
 		add_compile_options(-march=native)
@@ -99,9 +101,6 @@ endif()
 add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
 add_compile_definitions(_CRT_NONSTDC_NO_DEPRECATE)
 
-FILE(GLOB_RECURSE SCOURGE_COMMON_SOURCES lib/common/*.cpp lib/common/*.h)
-FILE(GLOB_RECURSE SCOURGE_SOURCES src/*.cpp src/*.h)
-
 find_package(ZLIB REQUIRED)
 find_package(OpenGL REQUIRED)
 find_package(Squirrel REQUIRED)
@@ -114,15 +113,73 @@ find_package(SDL_image REQUIRED)
 find_package(SDL_mixer REQUIRED)
 #find_package(wxWidgets REQUIRED COMPONENTS core base)
 
-set(EXECUTABLE_OUTPUT_PATH "build")
-
-add_library(scourgeCommon STATIC ${SCOURGE_COMMON_SOURCES})
-target_include_directories(scourgeCommon PUBLIC
+FILE(GLOB_RECURSE SCOURGE_COMMON_SOURCES lib/common/*.cpp lib/common/*.h)
+add_library(ScourgeCommon STATIC ${SCOURGE_COMMON_SOURCES})
+target_include_directories(ScourgeCommon PUBLIC
 	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
 	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
 )
-TARGET_LINK_LIBRARIES(scourgeCommon SDL::SDL)
+TARGET_LINK_LIBRARIES(ScourgeCommon SDL::SDL)
 
+FILE(GLOB_RECURSE SCOURGE_TEST_SOURCES lib/test/*.cpp lib/test/*.h)
+add_library(ScourgeTest STATIC ${SCOURGE_TEST_SOURCES})
+target_include_directories(ScourgeTest PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+)
+TARGET_LINK_LIBRARIES(ScourgeTest SDL::SDL)
+
+FILE(GLOB_RECURSE SCOURGE_RPG_SOURCES lib/rpg/*.cpp lib/rpg/*.h)
+add_library(ScourgeRpg STATIC ${SCOURGE_RPG_SOURCES})
+target_include_directories(ScourgeRpg PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+)
+TARGET_LINK_LIBRARIES(ScourgeRpg SDL::SDL)
+
+FILE(GLOB_RECURSE SCOURGE_GUI_SOURCES lib/gui/*.cpp lib/gui/*.h)
+add_library(ScourgeGui STATIC ${SCOURGE_GUI_SOURCES})
+target_include_directories(ScourgeGui PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+)
+TARGET_LINK_LIBRARIES(ScourgeGui SDL::SDL)
+
+FILE(GLOB_RECURSE SCOURGE_RENDER_SOURCES lib/render/*.cpp lib/render/*.h)
+add_library(ScourgeRender STATIC ${SCOURGE_RENDER_SOURCES})
+target_include_directories(ScourgeRender PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+)
+TARGET_LINK_LIBRARIES(ScourgeRender SDL::SDL)
+
+FILE(GLOB_RECURSE SCOURGE_EVENTS_SOURCES lib/events/*.cpp lib/events/*.h)
+add_library(ScourgeEvents STATIC ${SCOURGE_EVENTS_SOURCES})
+target_include_directories(ScourgeEvents PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+)
+TARGET_LINK_LIBRARIES(ScourgeEvents SDL::SDL)
+
+FILE(GLOB_RECURSE SCOURGE_NET_SOURCES lib/net/*.cpp lib/net/*.h)
+add_library(ScourgeNet STATIC ${SCOURGE_NET_SOURCES})
+target_include_directories(ScourgeNet PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+)
+TARGET_LINK_LIBRARIES(ScourgeNet SDL::SDL)
+TARGET_LINK_LIBRARIES(ScourgeNet SDL_net)
+
+FILE(GLOB_RECURSE SCOURGE_SQBINDING_SOURCES lib/sqbinding/*.cpp lib/sqbinding/*.h)
+add_library(Sqbinding STATIC ${SCOURGE_SQBINDING_SOURCES})
+target_include_directories(Sqbinding PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+)
+TARGET_LINK_LIBRARIES(Sqbinding SDL::SDL)
+TARGET_LINK_LIBRARIES(Sqbinding squirrel3 sqstdlib3)
+
+FILE(GLOB_RECURSE SCOURGE_SOURCES src/*.cpp src/*.h)
 add_executable(${PROJECT_NAME} ${SCOURGE_SOURCES})
 target_include_directories(${PROJECT_NAME} PUBLIC
 	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
@@ -138,7 +195,6 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 	SDL_mixer
 	ZLIB::ZLIB
 )
-
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} ZLIB::ZLIB)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} OpenGL::OpenGL OpenGL::GLU)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} Freetype::Freetype)
@@ -147,7 +203,43 @@ TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_ttf)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_net)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_image)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_mixer)
-TARGET_LINK_LIBRARIES(${PROJECT_NAME} squirrel3 sqstdlib3)
-TARGET_LINK_LIBRARIES(${PROJECT_NAME} scourgeCommon)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeCommon)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeTest)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeRpg)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeRender)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeGui)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeEvents)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeNet)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} Sqbinding)
+
+if(BUILD_TOOLS)
+find_package(wxWidgets REQUIRED CONFIG COMPONENTS core base)
+FILE(GLOB_RECURSE SCOURGE_TOOLS_SOURCES tools/*.cpp tools/*.h)
+add_executable(scourge_tools ${SCOURGE_TOOLS_SOURCES})
+target_include_directories(scourge_tools PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+	"${PROJECT_BINARY_DIR}"
+	Freetype::Freetype
+	OpenGL::OpenGL
+	OpenGL::GLU
+	SDL::SDL
+	SDL_ttf
+	SDL_net
+	SDL_image
+	SDL_mixer
+	ZLIB::ZLIB
+)
+TARGET_LINK_LIBRARIES(scourge_tools ZLIB::ZLIB OpenGL::OpenGL OpenGL::GLU Freetype::Freetype SDL::SDL SDL_ttf SDL_net SDL_image SDL_mixer)
+TARGET_LINK_LIBRARIES(scourge_tools ScourgeCommon)
+TARGET_LINK_LIBRARIES(scourge_tools ScourgeTest)
+TARGET_LINK_LIBRARIES(scourge_tools ScourgeRpg)
+TARGET_LINK_LIBRARIES(scourge_tools ScourgeRender)
+TARGET_LINK_LIBRARIES(scourge_tools ScourgeGui)
+TARGET_LINK_LIBRARIES(scourge_tools ScourgeEvents)
+TARGET_LINK_LIBRARIES(scourge_tools ScourgeNet)
+TARGET_LINK_LIBRARIES(scourge_tools Sqbinding)
+TARGET_LINK_LIBRARIES(scourge_tools wxWidgets::wxWidgets)
+endif()
 
 #file(COPY ${CMAKE_SOURCE_DIR}/shaders/ DESTINATION ${CMAKE_BINARY_DIR}/build/shaders/)

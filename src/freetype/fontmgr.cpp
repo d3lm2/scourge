@@ -25,7 +25,7 @@
  *                                                                         *
  ***************************************************************************/
 
-#include "../common/constants.h"
+#include "common/constants.h"
 #include "fontmgr.h"
 
 // ###### MS Visual C++ specific ###### 

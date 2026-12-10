@@ -863,9 +863,8 @@ void SDLHandler::saveScreenInternal( string& path, bool thumbnail ) {
 void SDLHandler::calculateFps() {
 	Frames++;
 	GLint t = SDL_GetTicks();
-	if ( t - T0 >= 2500 ) {
-		GLfloat seconds = ( t - T0 ) / 1000.0;
-		fps = Frames / seconds;
+	if ( t - T0 >= 1000 ) {
+		fps = Frames;
 		//printf("%d frames in %g seconds = %g FPS\n", Frames, seconds, fps);
 		T0 = t;
 		Frames = 0;
@@ -884,7 +883,7 @@ void SDLHandler::drawDebugInfo() {
 
 	if(debugStr)
 		texPrint( 0, 10, "%s", debugStr );
-	texPrint( 0, screen->h - 5, "FPS: %zu", (size_t)getFPS());
+	texPrint( 0, screen->h - 5, "FPS: %u", getFPS());
 
 	glPopMatrix();
 

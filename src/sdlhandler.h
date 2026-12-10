@@ -57,8 +57,9 @@ private:
 	GameAdapter *gameAdapter;
 
 	/* These are to calculate our fps */
-	GLint T0, Frames;
-	double fps;
+	GLint T0;
+	GLuint Frames;
+	GLuint fps;
 	SDL_Surface *screen;
 	SDLEventHandler *eventHandler;
 	SDLScreenView *screenView;
@@ -253,10 +254,6 @@ public:
 	static bool sectionIntersects( int a1, int a2, int b1, int b2 );
 
 
-	inline double getFps() {
-		return fps;
-	}
-
 	inline SDL_Surface *getScreen() {
 		return screen;
 	}
@@ -265,9 +262,8 @@ public:
 
 	void quit( int returnCode );
 
-	inline double getFPS() {
-		return fps;
-	}
+	constexpr inline GLuint getFps() const { return fps; }
+	constexpr inline GLuint getFPS() const { return fps; }
 
 	void saveScreen( std::string& path, bool thumbnail = false );
 

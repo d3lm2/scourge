@@ -32,7 +32,7 @@ include_directories(${SDL_INCLUDE_DIRS} Gettext::Gettext OpenGL::OpenGL OpenGL::
 add_scourge_library   (ScourgeCommon   DIRECTORY lib/common    DEPENDS )
 add_scourge_library   (ScourgeIo       DIRECTORY lib/io        DEPENDS )
 add_scourge_library   (ScourgeEvents   DIRECTORY lib/events    DEPENDS )
-add_scourge_library   (Sqbinding       DIRECTORY lib/sqbinding DEPENDS Squirrel3 Sqstdlib3)
+add_scourge_library   (Sqbinding       DIRECTORY lib/sqbinding DEPENDS squirrel3 sqstdlib3)
 add_scourge_library   (ScourgeFreeType DIRECTORY lib/freetype  DEPENDS Freetype::Freetype)
 add_scourge_library   (ScourgeRpg      DIRECTORY lib/rpg       DEPENDS )
 add_scourge_library   (ScourgeGui      DIRECTORY lib/gui       DEPENDS SDL_image )

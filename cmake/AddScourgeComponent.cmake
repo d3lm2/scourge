@@ -17,9 +17,9 @@ function(add_scourge_library target_name)
 		$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
 	)
 	
-	foreach(src in LISTS ARG_DEPENDS)
-		TARGET_LINK_LIBRARIES(${target_name} src)
-		target_include_directories(${target_name} PUBLIC src)
+	foreach(src ${ARG_DEPENDS})
+		TARGET_LINK_LIBRARIES(${target_name} ${src})
+		target_include_directories(${target_name} PUBLIC ${src})
 	endforeach()
 endfunction()
 
@@ -42,9 +42,9 @@ function(add_scourge_executable target_name)
 		"${PROJECT_BINARY_DIR}"
 	)
 	
-	foreach(src in LISTS ARG_DEPENDS)
-		TARGET_LINK_LIBRARIES(${target_name} src)
-		target_include_directories(${target_name} PUBLIC src)
+	foreach(src ${ARG_DEPENDS})
+		TARGET_LINK_LIBRARIES(${target_name} ${src})
+		target_include_directories(${target_name} PUBLIC ${src})
 	endforeach()
 endfunction()
 

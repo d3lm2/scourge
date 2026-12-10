@@ -31,6 +31,7 @@ endif()
 
 #add_compile_definitions("DATA_DIR=${CMAKE_FULL_INSTALL_DATA_DIR}/games/scourge")
 #add_compile_definitions(ENABLE_BINRELOC=1)
+add_compile_definitions(BR_PTHREAD=0)
 
 if( CMAKE_CXX_COMPILER_FRONTEND_VARIANT MATCHES "GNU|AppleClang" )
 	if( NOT CMAKE_CROSSCOMPILING )

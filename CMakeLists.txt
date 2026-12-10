@@ -130,6 +130,22 @@ target_include_directories(ScourgeTest PUBLIC
 )
 TARGET_LINK_LIBRARIES(ScourgeTest SDL::SDL)
 
+FILE(GLOB_RECURSE SCOURGE_IO_SOURCES lib/io/*.cpp lib/io/*.h)
+add_library(ScourgeIo STATIC ${SCOURGE_IO_SOURCES})
+target_include_directories(ScourgeIo PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+)
+TARGET_LINK_LIBRARIES(ScourgeIo SDL::SDL)
+
+FILE(GLOB_RECURSE SCOURGE_FREETYPE_SOURCES lib/freetype/*.cpp lib/freetype/*.h)
+add_library(ScourgeFreeType STATIC ${SCOURGE_FREETYPE_SOURCES})
+target_include_directories(ScourgeFreeType PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib>
+)
+TARGET_LINK_LIBRARIES(ScourgeFreeType SDL::SDL)
+
 FILE(GLOB_RECURSE SCOURGE_RPG_SOURCES lib/rpg/*.cpp lib/rpg/*.h)
 add_library(ScourgeRpg STATIC ${SCOURGE_RPG_SOURCES})
 target_include_directories(ScourgeRpg PUBLIC
@@ -206,6 +222,8 @@ TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_image)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} SDL_mixer)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeCommon)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeTest)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeIo)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeFreeType)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeRpg)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeRender)
 TARGET_LINK_LIBRARIES(${PROJECT_NAME} ScourgeGui)
@@ -234,6 +252,8 @@ target_include_directories(scourge_tools PUBLIC
 TARGET_LINK_LIBRARIES(scourge_tools ZLIB::ZLIB OpenGL::OpenGL OpenGL::GLU Freetype::Freetype SDL::SDL SDL_ttf SDL_net SDL_image SDL_mixer)
 TARGET_LINK_LIBRARIES(scourge_tools ScourgeCommon)
 TARGET_LINK_LIBRARIES(scourge_tools ScourgeTest)
+TARGET_LINK_LIBRARIES(scourge_tools ScourgeIo)
+TARGET_LINK_LIBRARIES(scourge_tools ScourgeFreeType)
 TARGET_LINK_LIBRARIES(scourge_tools ScourgeRpg)
 TARGET_LINK_LIBRARIES(scourge_tools ScourgeRender)
 TARGET_LINK_LIBRARIES(scourge_tools ScourgeGui)

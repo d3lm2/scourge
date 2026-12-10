@@ -168,7 +168,7 @@ typedef void ( APIENTRY * PFNGLMULTITEXCOORD2IARBPROC ) ( GLenum target, GLint s
 #endif
 
 #ifndef SCOURGE_VERSION
-#define SCOURGE_VERSION "0.22"
+#define SCOURGE_VERSION "0.22.1"
 #endif
 
 #define MAX_PARTY_SIZE 4

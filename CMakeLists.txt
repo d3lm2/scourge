@@ -46,4 +46,4 @@ find_package(wxWidgets REQUIRED COMPONENTS core base)
 add_scourge_executable(scourge_tools   DIRECTORY tools         DEPENDS ScourgeCommon Sqbinding ScourgeIo ScourgeFreeType ScourgeRpg ScourgeRender ScourgeGui ScourgeEvents ScourgeNet ScourgeTest wxWidgets::wxWidgets)
 endif()
 
-install(DIRECTORY ${CMAKE_SOURCE_DIR}/data DESTINATION ${CMAKE_FULL_INSTALL_DATA_DIR}/${PROJECT_NAME})
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/data/ DESTINATION ${CMAKE_INSTALL_FULL_DATAROOTDIR}/games/${PROJECT_NAME})

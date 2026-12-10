@@ -21,3 +21,5 @@ scourge
 scourge.*
 libScourge*.*
 Scourge*.*
+libSqbinding.*
+Sqbinding*.*

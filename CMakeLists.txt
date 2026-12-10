@@ -29,6 +29,7 @@ if( NOT CMAKE_OPTIMIZATION_LEVEL )
 	set( CMAKE_OPTIMIZATION_LEVEL 3 CACHE STRING "Choose the optimization level of build." FORCE )
 endif()
 
+#add_compile_definitions("DATA_DIR=${CMAKE_FULL_INSTALL_DATA_DIR}/games/scourge")
 #add_compile_definitions(ENABLE_BINRELOC=1)
 
 if( CMAKE_CXX_COMPILER_FRONTEND_VARIANT MATCHES "GNU|AppleClang" )

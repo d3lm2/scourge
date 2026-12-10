@@ -280,7 +280,7 @@ void CombatTest::printBackpack( FILE *fp, Creature *creature ) {
 
 Creature *CombatTest::createCharacter( Session *session, 
                                        char const* characterShortName,
-                                       char *name,
+                                       char const* name,
                                        int level ) {
   Character *character = Character::getRandomCharacter();
   Creature *c = 

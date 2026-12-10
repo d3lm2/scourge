@@ -77,7 +77,7 @@ char *getAn( const char *name ) {
 	return ( char* )( name[0] == 'a' || name[0] == 'e' || name[0] == 'i' || name[0] == 'o' || name[0] == 'u' || name[0] == 'y' ? "an" : "a" );
 }
 
-//snprintf(s, sSize, "Welcome to Scourge version %7.2f", SCOURGE_VERSION);
+//snprintf(s, sSize, "Welcome to Scourge version %s", SCOURGE_VERSION);
 char *Constants::messages[][100] = {
 	{
 		N_( "Infamy awaits in the dungeons of Scourge!" ),

@@ -10,6 +10,7 @@ autom4te.cache/
 compile
 config.sub
 configure
+configure~
 Makefile.in
 Makefile
 **/Makefile.in
@@ -41,3 +42,7 @@ po/remove-potcdate.sed
 **/*.o
 *.gmo
 **/*.gmo
+scourge
+scourge.exe
+src/scourge
+src/scourge.exe

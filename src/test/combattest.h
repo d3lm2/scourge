@@ -46,7 +46,7 @@ protected:
   static void printBackpack( FILE *fp, Creature *creature );
   static Creature *createCharacter( Session *session, 
                                     char const* characterShortName,
-                                    char *name,
+                                    char const* name,
                                     int level );
   static Item *equipItem( Session *session, 
                           Creature *c, 

@@ -3,7 +3,7 @@ dnl http://www.tuxracer.com/
 
 dnl Process this file with autoconf to produce a configure script.
 AC_INIT(src/scourge.h)
-AM_INIT_AUTOMAKE(scourge, "0.21")
+AM_INIT_AUTOMAKE(scourge, "0.21.2")
 AC_CONFIG_HEADERS(config.h)
 
 dnl internationalization macros

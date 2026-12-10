@@ -63,7 +63,7 @@ public:
 	static int getRootCount() {
 		if ( instance == NULL ) { 
 			std::cerr << "*** Characters::getRootCount() Characters uninitialized" << std::endl;
-			return NULL;
+			return 0;
 		}
 		return instance->rootCharacters.size();
 	}

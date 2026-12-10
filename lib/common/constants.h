@@ -19,9 +19,6 @@
 #define CONSTANTS_H
 #pragma once
 
-// autopackage's binary relocation lib
-#include "binreloc.h"
-
 // from tuxracer
 #if defined ( __MWERKS__ ) || defined( _MSC_VER ) || defined( WIN32 )
 #   define NATIVE_WIN32_COMPILER 1
@@ -59,7 +56,7 @@ T rint( T v ) {
 	return ( v -f > c - v ) ? c : f; //what's closer is rint(v)
 }
 // MS Visual C++ related debug stuff  
-# include <assert.h>
+# include <cassert>
 // The following macros set and clear, given bits of debug flag.
 # if defined(_DEBUG)
 #   define  SET_CRT_DEBUG_FIELD(a) \
@@ -73,19 +70,19 @@ T rint( T v ) {
 # endif
 // MSVC asserts with POSIX style LC_MESSAGES 
 // most simple workaround is to use LC_CTYPE as LC_MESSAGES 
-# include <locale.h>
+# include <clocale>
 # ifndef LC_MESSAGES
 #   define LC_MESSAGES LC_CTYPE
 # endif
 #endif // MSVC 8 portability
 
-#include <stdlib.h>
-#include <math.h>
+#include <cstdlib>
+#include <cmath>
 #include <vector>
 #include <queue>
 #include <map>
 #include <iostream>
-#include <errno.h>
+#include <cerrno>
 #include <string>
 
 // include sdl, opengl and glut
@@ -1035,7 +1032,7 @@ struct t3DModel {
 
 char *getAn( const char *name );
 
-typedef unsigned char byte;
+typedef unsigned char scourge_byte;
 
 extern void ComputeNormals( t3DModel *pModel );
 extern void CreateTexture( GLuint textureArray[], char *strFileName, int textureID );

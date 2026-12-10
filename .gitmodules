@@ -1,0 +1,4 @@
+[submodule "data"]
+	path = data
+	url = https://github.com/d3lm2/scourge_data/
+	branch = rel-0.21
